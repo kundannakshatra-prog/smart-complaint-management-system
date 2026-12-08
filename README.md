@@ -88,3 +88,64 @@ Then open in your browser:
 | `GET` | `/api/complaints` | List complaints (supports `?search=`, `?category=`, `?status=`) + dashboard counts |
 | `GET` | `/api/complaints/:id` | Get a single complaint by `complaintId` (or MongoDB `_id`) |
 | `PATCH` | `/api/complaints/:id/status` | Update status (`Pending`, `In Progress`, or `Resolved`) |
+
+---
+
+## Database Schema
+
+**Database:** MongoDB Atlas  
+**Collection:** complaints
+
+Each complaint contains the following fields:
+
+| Field | Data Type | Description |
+|---|---|---|
+| complaintId | String | Unique complaint ID |
+| title | String | Complaint title |
+| description | String | Complaint details |
+| category | String | Technical, Maintenance, Billing or Other |
+| status | String | Pending, In Progress or Resolved |
+| createdAt | Date | Complaint creation timestamp |
+| updatedAt | Date | Last update timestamp |
+
+### Sample Complaint
+
+```json
+{
+  "complaintId": "CMP-8F3K2A",
+  "title": "Water Leakage in Laboratory",
+  "description": "Water leakage near the college laboratory.",
+  "category": "Maintenance",
+  "status": "Pending"
+}
+```
+
+---
+
+## Bug Fixed
+
+**Issue:** MongoDB Atlas connection failed with an authentication error.
+
+**Cause:** Special angle brackets were mistakenly included around the database password in the MongoDB connection string.
+
+**Solution:** Removed the unnecessary angle brackets and corrected the connection string.
+
+**Result:** Successfully connected the Node.js backend to MongoDB Atlas.
+
+---
+
+## Deployment
+
+The application is deployed using Render and MongoDB Atlas.
+
+- **Live User Website:** https://smart-complaint-management-system-pczn.onrender.com
+- **Admin Dashboard:** https://smart-complaint-management-system-pczn.onrender.com/admin.html
+- **GitHub Repository:** https://github.com/kundannakshatra-prog/smart-complaint-management-system
+
+---
+
+## AI Usage Disclosure
+
+AI tools were used to assist with understanding backend development, generating and improving code, debugging errors, and preparing project documentation.
+
+The application was tested by submitting complaints, tracking complaint IDs, updating statuses, and verifying data persistence.
