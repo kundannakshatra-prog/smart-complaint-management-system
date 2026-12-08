@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Environment variables (contains database password and secrets)
+.env
+backend/.env
+
+# OS and editor files
+.DS_Store
+Thumbs.db

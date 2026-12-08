@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Portal — Smart Complaint Management System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">SC</span>
+        <div>
+          <p class="brand-title">Smart Complaint System</p>
+          <p class="brand-subtitle">Fast &amp; transparent issue resolution</p>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">User View</a>
+        <a href="admin.html" class="nav-link">Admin View</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Submit &amp; Track Complaints</h1>
+        <p class="page-subtitle">
+          Report an issue and receive a unique tracking ID to monitor progress in real time.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Submit Complaint Card -->
+      <section class="card" aria-labelledby="submit-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="submit-heading" class="card-title">New Complaint</h2>
+            <p class="card-subtitle">All new complaints start with status <strong>Pending</strong>.</p>
+          </div>
+        </div>
+
+        <div id="submit-alert" class="alert hidden" role="status" aria-live="polite"></div>
+
+        <form id="complaint-form" novalidate>
+          <div class="form-group">
+            <div class="form-label-row">
+              <label for="title">Complaint Title</label>
+              <span id="title-counter" class="char-count">0 / 150</span>
+            </div>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              placeholder="e.g., Wi-Fi router keeps disconnecting in Block B"
+              maxlength="150"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="" disabled selected>Select a category</option>
+              <option value="Technical">Technical</option>
+              <option value="Maintenance">Maintenance</option>
+              <option value="Billing">Billing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label for="description">Description</label>
+              <span id="desc-counter" class="char-count">0 / 2000</span>
+            </div>
+            <textarea
+              id="description"
+              name="description"
+              placeholder="Describe the issue clearly, including location or steps to reproduce..."
+              maxlength="2000"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-block">
+            Submit Complaint
+          </button>
+        </form>
+      </section>
+
+      <!-- Track Complaint Card -->
+      <section class="card" aria-labelledby="track-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="track-heading" class="card-title">Track by Complaint ID</h2>
+            <p class="card-subtitle">Enter your unique ID (for example, <code>CMP-8F3K2A</code>).</p>
+          </div>
+        </div>
+
+        <form id="track-form" class="inline-form" novalidate>
+          <input
+            type="search"
+            id="track-id-input"
+            placeholder="Enter Complaint ID..."
+            aria-label="Complaint ID"
+            required
+          />
+          <button type="submit" id="track-btn" class="btn btn-primary">Track</button>
+          <button type="button" id="track-clear-btn" class="btn btn-secondary hidden">Clear</button>
+        </form>
+
+        <div id="track-alert" class="alert hidden" role="status" aria-live="polite" style="margin-top: 1rem;"></div>
+        <div id="track-loading" class="loading-state hidden">
+          <span class="spinner" aria-hidden="true"></span>
+          <p style="margin-top: 0.6rem;">Searching complaint...</p>
+        </div>
+        <div id="track-result" class="hidden"></div>
+      </section>
+    </div>
+
+    <!-- Submitted Complaints Section -->
+    <section class="card section-spacing" aria-labelledby="recent-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="recent-heading" class="card-title">Submitted Complaints</h2>
+          <p class="card-subtitle">Live records loaded directly from MongoDB Atlas.</p>
+        </div>
+        <button type="button" id="refresh-complaints-btn" class="btn btn-secondary btn-sm">
+          Refresh List
+        </button>
+      </div>
+
+      <div id="list-alert" class="alert hidden" role="alert"></div>
+
+      <div id="list-loading" class="loading-state">
+        <span class="spinner" aria-hidden="true"></span>
+        <p style="margin-top: 0.6rem;">Loading complaints...</p>
+      </div>
+
+      <div id="list-empty" class="empty-state hidden">
+        <p class="empty-title">No complaints submitted yet</p>
+        <p class="empty-text">Use the form on the left to submit your first complaint.</p>
+      </div>
+
+      <div id="complaints-list" class="complaints-grid hidden"></div>
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/user.js"></script>
+</body>
+</html>
